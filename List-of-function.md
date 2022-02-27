@@ -38,15 +38,15 @@ _Error status for ZSTD_stream compression / decompression_
  
 * <ins>**_ProgressReporting**</ins>  
 _Structure representing operation progression_  
-  * double Progress `Operation progress`  
-  * uint64_t Current `Current position`  
-  * uint64_t Total `Total position`  
-  * std::wstring CurrentFile `Current file treated`  
+  * double **Progress** `Operation progress`  
+  * uint64_t **Current** `Current position`  
+  * uint64_t **Total** `Total position`  
+  * std::wstring **CurrentFile** `Current file treated`  
  
 * <ins>**FileChunk**</ins>  
 _Structure containing information of a chunk of compressed bytes._  
-  * uint64_t hashCompressed	`Hash of compressed chunk`  
-  * uint64_t ChunkCompressed	`Compressed chunk size`  
+  * uint64_t **hashCompressed**	`Hash of compressed chunk`  
+  * uint64_t **ChunkCompressed**	`Compressed chunk size`  
  
 * <ins>**FileEntryRead**</ins>  
 _Structure containing information of a file entry._  
@@ -192,8 +192,8 @@ _Write a vector to given FILE* archive at the given filepath emplacement in the 
 * <ins>**archiveNZ_read_extract_file_list**</ins> 
 `const ArchiveEntry archiveNZ_read_extract_file_list(FILE* _ArchiveFILE)` 
 _Return ArchiveEntry structure containing archive information and file list inside._  
-  * param  **_ArchiveFILE**	Pointer to a FILE* representing input archive
-  * return **ArchiveEntry** structure
+  * param  **_ArchiveFILE**	Pointer to a FILE* representing input archive  
+  * return **ArchiveEntry** structure  
   
 * <ins>**archiveNZ_read_extract_all_files_to**</ins>  
 `const OP_EXTRACT archiveNZ_read_extract_all_files_to(FILE* _ArchiveFILE, std::wstring _PathToExtract)`  
@@ -202,74 +202,138 @@ _Extract all file from FILE* archive to a specified path, if path don't exist, i
   * param  **_PathToExtract**	Path destination  
   * return  **OP_EXTRACT** with given status  
   
-* <ins>**XXXX**</ins>  
-
-* <ins>**XXXX**</ins>  
-
+* <ins>**archiveNZ_read_extract_all_files_to**</ins>  
+`const OP_EXTRACT archiveNZ_read_extract_all_files_to(FILE* _ArchiveFILE, std::wstring _PathToExtract)`  
+_Extract all file from FILE* archive to a specified path, if path don't exist, it will be created._  
+  * param  **_ArchiveFILE** Pointer to a FILE* representing input archive  
+  * param  **_PathToExtract** Path destination  
+  * return **OP_EXTRACT** with given status  
+  
+* <ins>**archiveNZ_read_extract_file_to_this_full_path**</ins>  
+`const OP_EXTRACT archiveNZ_read_extract_file_to_this_full_path(FILE* _ArchiveFILE, size_t _FileIndex, std::wstring _FullPathToExtract, bool UseCachedList = false)`  
+_Extract a single file from FILE* archive with a given index to a specified file path, FileIndex can be retrived from filelist._  
+  * param  _ArchiveFILE		Pointer to a FILE* representing input archive  
+  * param  _FileIndex		index of the file to be extracted  
+  * param  _FullPathToExtract	File path destination  
+  * param  UseCachedList	false: Open archive and get file list / true: Use filelist from previous call of the function  
+  * return     OP_EXTRACT with detailed information  
+  
+* <ins>**archiveNZ_read_extract_file_to_byte_vector**</ins>  
+`const OP_EXTRACT archiveNZ_read_extract_file_to_byte_vector(FILE* _ArchiveFILE, size_t _FileIndex, std::vector<std::byte>& _OutVectorByte)`  
+_Extract a single file from FILE* archive with a given index to a given vector, FileIndex can be retrived from filelist._  
+  * param  **_ArchiveFILE** Pointer to a FILE* representing input archive
+  * param  **_FileIndex** index of the file to be extracted
+  * param  **_OutVectorByte** Byte Vector with uncompressed file
+  * return  **OP_EXTRACT** with detailed information
+  
+* <ins>**archiveNZ_read_wstring**</ins>  
+`std::wstring archiveNZ_read_wstring()`  
+_Uncompress and decrypt the wstring in the FILE* archive to a wstring.  
+Reading is sequenced as follow :  Get uint64_t Uncompressed wstring size, Get uint64_t Compressed wstring size, Fill std::vector<std::byte> with Compressed data, Uncompress and decrypt data then fill a wstring._  
+  * param  **_ArchiveFILE** Pointer to a FILE* representing output archive
+  * return **wstring** Full wstring at given archive position
+  
+* <ins>**archiveNZ_read_get_progress_reporting**</ins>  
+`_ProgressReporting archiveNZ_read_get_progress_reporting()`  
+_Retrieve a _ProgressReporting struct filled with percentage of progression, current position of operation, Total position (Total size of operation)_  
+  * **_ProgressReporting** struct with progress information.  
+  
+* <ins>**archiveNZ_read_reset_progress**</ins>  
+`void archiveNZ_read_reset_progress()`  
+_Reset reading progression (ideal for static call to NZArchive)_  
+  * Return **Nothing**    
+  
+* <ins>**archiveNZ_write_reset_progress**</ins>  
+`void archiveNZ_write_reset_progress()`  
+_Reset writing progression (ideal for static call to NZArchive)_  
+  * Return **Nothing**    
+  
 ### **WireHair** namespace  
 
 ***
 **Enum Class and structure**  
-* <ins>**GenerateError**</ins>  
+* <ins>**GenerateError** `uint8_t`</ins>  
 _Generation error codelist_  
-`uint8_t`_ { G_Success, G_CantOpenNPARFile, G_CantOpenArchiveFile, G_CantInitWirehair, G_UnknownError }  
+  * G_Success  
+  * G_CantOpenNPARFile  
+  * G_CantOpenArchiveFile  
+  * G_CantInitWirehair  
+  * G_UnknownError  
 
-* <ins>**CandRError**</ins>  
+* <ins>**CandRError** `uint8_t`</ins>  
 _Control and repair error codelist_  
-`uint8_t` { C_CantOpenNPARFile, C_CantOpenArchiveFile, C_ArchiveIsNotSameSize, C_NeedNoRepair, C_CantCreateRepairFile, C_UnknownError, C_RepairSuccess, C_RepairFailedNotEnoughBlockToRepair }  
+  * C_CantOpenNPARFile  
+  * C_CantOpenArchiveFile  
+  * C_ArchiveIsNotSameSize  
+  * C_NeedNoRepair  
+  * C_CantCreateRepairFile  
+  * C_UnknownError  
+  * C_RepairSuccess  
+  * C_RepairFailedNotEnoughBlockToRepair  
 
-* <ins>**Progression**</ins>  
+* <ins>**Progression** `uint8_t`</ins>  
 _Progression status_  
-`uint8_t` { P_None, P_CreateTable, P_AnalysingFile, P_Repairing, P_Error, P_Success }  
+  * P_None  
+  * P_CreateTable  
+  * P_AnalysingFile  
+  * P_Repairing  
+  * P_Error  
+  * P_Success  
   
 * <ins>**TableNPARblock**</ins>  
 _Structure of the parity block_  
-	std::vector<uint64_t>PacketHash Vector `with the hash of each packet`  
-	uint64_t BaseOffset `Offset in parity table`  
-	uint64_t BLOCKid `Id for this block`  
-	uint64_t nbBlockBase `How many base block are present`  
-	uint64_t nbBlockToCreate `How many block to be created based on percentage value`  
-	uint64_t HashSource `Hash of the source block`  
-	uint64_t HashRecovery `Hash of the recovery block`  
-	uint64_t DataSize `Size of the block`  
-	bool BlockCorrupted `Is the block corrupted`  
-	bool needRepairing `Block need repairing (used in reparation progress independently of BlockCorrupted)`  
+  * std::vector<uint64_t>PacketHash Vector `with the hash of each packet`  
+  * uint64_t BaseOffset `Offset in parity table`  
+  * uint64_t BLOCKid `Id for this block`  
+  * uint64_t nbBlockBase `How many base block are present`  
+  * uint64_t nbBlockToCreate `How many block to be created based on percentage value`  
+  * uint64_t HashSource `Hash of the source block`  
+  * uint64_t HashRecovery `Hash of the recovery block`  
+  * uint64_t DataSize `Size of the block`  
+  * bool BlockCorrupted `Is the block corrupted`  
+  * bool needRepairing `Block need repairing (used in reparation progress independently of BlockCorrupted)`  
   
 * <ins>**TableNPAR**</ins>  
 _Structure of the parity table_  
-	std::vector<TableNPARblock> `Vector parity block`  
-	uint64_t PercentRedundancy `Percentage of redundancy`  
-	uint64_t kMessageBytes `Maximum size for a block`  
-	uint64_t kPacketSize `Size of the packet`  
-	uint64_t FILESize `Size of the complete file`  
+  * std::vector<TableNPARblock> `Vector parity block`  
+  * uint64_t PercentRedundancy `Percentage of redundancy`  
+  * uint64_t kMessageBytes `Maximum size for a block`  
+  * uint64_t kPacketSize `Size of the packet`  
+  * uint64_t FILESize `Size of the complete file`  
    
 **Function**  
-* <ins>void **SetPATH**(`std::wstring FileToProceed`, `std::wstring FileNPAR`)</ins>  
-_Set path of NPAR file and archive file_  
+* <ins>**SetPATH**)</ins>  
+`void SetPATHstd::wstring FileToProceed, std::wstring FileNPAR)`  
+_Set path of NPAR file and archive file._  
   * param	**FileToProceed** Full path of the file to proceed  
   * param	**FileNPAR** Length of the random wstring sequence  
   * return **None**  
 
-* <ins>GenerateError **GenerateNPARfile**(`int PercentRedundancy`)</ins>  
-_Generate a given percentage of recovery block for the source file_
+* <ins>**GenerateNPARfile**</ins>  
+`GenerateError GenerateNPARfile(int PercentRedundancy)`  
+_Generate a given percentage of recovery block for the source file._  
   * param	**PercentRedundancy**	Percentage of recovery block to generate basing of the source file  
   * return	**GenerateError** with the generation status  
 
-> * <ins>**Return the progression of the generation operation**</ins>  
-double **GenerateProgress**(`Progression& _CreateType`)  
-param	**_CreateType** (OUT) Retrieve the operation step  
-return	**DOUBLE** with the progresion value  
+* <ins>**GenerateProgress**</ins>  
+`double GenerateProgress(Progression& _CreateType)`  
+_Return the progression of the generation operation._  
+  * param	**_CreateType** (OUT) Retrieve the operation step  
+  * return	**DOUBLE** with the progresion value  
 
-> * <ins>**Return the progression of the Control/repairing operation**</ins>  
-double **ControlAndRepairProgress**(`Progression& ProgType`)  
-param	**ProgType** (OUT) Retrieve the operation step  
-return	**DOUBLE** with the progresion value  
+* <ins>**ControlAndRepairProgress**</ins>  
+`double ControlAndRepairProgress(Progression& ProgType)`  
+_Return the progression of the Control/repairing operation._  
+  * param	**ProgType** (OUT) Retrieve the operation step  
+  * return	**DOUBLE** with the progresion value  
 
-> * <ins>**Control and repair if needed the file set with SetFile**</ins>  
-CandRError **ControlAndRepair**()  
-return **CandRError** with the control/reparation status  
+* <ins>****</ins>  
+`CandRError ControlAndRepair()`  
+_Control and repair if needed the file set with SetFile._  
+  * return **CandRError** with the control/reparation status  
 
-> * <ins>**Retrieve the percentage of Error correction block within a NPAR file**</ins>  
-uint64_t **WIREHAIR_RetrievePercentFromFile**(`std::wstring _File`)  
-param **_File** NPAR file to retrieve percentage of Error correction block  
-return **UINT64_T** with the percentage (Retrieve 0 if file doesn't exist or is unreadable)  
+ * <ins>**WIREHAIR_RetrievePercentFromFile**</ins>  
+`uint64_t WIREHAIR_RetrievePercentFromFile(std::wstring _File)`  
+_Retrieve the percentage of Error correction block within a NPAR file._  
+  * param **_File** NPAR file to retrieve percentage of Error correction block  
+  * return **UINT64_T** with the percentage (Retrieve 0 if file doesn't exist or is unreadable)  
