@@ -2,39 +2,35 @@
 
 ***
 **Enum Class, structure and important variable**  
-> * <ins>**magicByte**</ins>  
-Magic byte definition for NZarchive file header/footer (8 bytes of uint8_t)  
+* <ins>**magicByte**</ins>  
+_Magic byte definition for NZarchive file header/footer (8 bytes of uint8_t)_  
 uint8_t **magicByte[8]** = { `0x4e, 0x5a, 0x41, 0x1f, 0xd5, 0x8a, 0x71, 0xbe` }  
  
-> * <ins>**ADDFILE_ERROR**</ins>  
-Error status for file adding operation  
-enum class **ADDFILE_ERROR** : `int8_t`  
-{ ADDFILE_SUCCESS = 0, ADDFILE_FILEPOINTER_NULL = -1, ADDFILE_FILENOTEXIST = -2, ADDFILE_CANTOPENFILE = -4, ADDFILE_FATALERROR = -5 }  
+* <ins>**ADDFILE_ERROR**</ins>  
+_Error status for file adding operation_  
+`int8_t` { ADDFILE_SUCCESS = 0, ADDFILE_FILEPOINTER_NULL = -1, ADDFILE_FILENOTEXIST = -2, ADDFILE_CANTOPENFILE = -4, ADDFILE_FATALERROR = -5 }  
  
-> * <ins>**OP_EXTRACT**</ins>  
-Error status for file extraction operation  
-enum class **OP_EXTRACT** :  `int8_t`  
-{ OP_EXTRACT_SUCCESS = 1, OP_EXTRACT_CANTCREATEOUTFILE = 0, OP_EXTRACT_CANTOPENARCHIVE = 2, OP_EXTRACT_CANTOPENPASSWORDERROR = 3, OP_EXTRACT_HASHERRORS = 4 }    
+* <ins>**OP_EXTRACT**</ins>  
+_Error status for file extraction operation_  
+`int8_t` { OP_EXTRACT_SUCCESS = 1, OP_EXTRACT_CANTCREATEOUTFILE = 0, OP_EXTRACT_CANTOPENARCHIVE = 2, OP_EXTRACT_CANTOPENPASSWORDERROR = 3, OP_EXTRACT_HASHERRORS = 4 }    
  
-> * <ins>**EncryptionMethod**</ins>  
-Enumeration of encryption method  
-enum class **EncryptionMethod** :  `int8_t`  
-{ encNone = 1, encChaCha20 = 2, encAES256 = 4 }  
+* <ins>**EncryptionMethod**</ins>  
+_Enumeration of encryption method_  
+`int8_t` { encNone = 1, encChaCha20 = 2, encAES256 = 4 }  
  
-> * <ins>**ZSTD_stream_error**</ins>  
-Error status for ZSTD_stream compression / decompression  
-enum class **ZSTD_stream_error** :  `int8_t`  
-{ ZS_NoError, ZS_CCTXError, ZS_SourceEmpty, ZS_ErrorConsumingInput, ZS_DCTXError }  
+* <ins>**ZSTD_stream_error**</ins>  
+_Error status for ZSTD_stream compression / decompression_  
+`int8_t` { ZS_NoError, ZS_CCTXError, ZS_SourceEmpty, ZS_ErrorConsumingInput, ZS_DCTXError }  
  
-> * <ins>**_ProgressReporting**</ins>  
-Structure representing operation progression  
+* <ins>**_ProgressReporting**</ins>  
+_Structure representing operation progression_  
 double Progress `Operation progress`  
 uint64_t Current `Current position`  
 uint64_t Total `Total position`  
 std::wstring CurrentFile `Current file treated`  
  
 **Function**  
-> * <ins>void **CompAndCrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, int _LevelCompression, EncryptionMethod mCryptMethod`)</ins>  
+* <ins>void **CompAndCrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, int > > _LevelCompression, EncryptionMethod mCryptMethod`)</ins>  
 **Compress and encrypt using Chacha20 encryption a vector of std::byte into a second vector of std::byte with a given level of compression. Retrieve additional information such as hash of input and output vector of std::byte If _VectorOut is null sized after compression, it means operation failed.**   
 param  **_VectorIn**		Vector of std::byte to be compressed  
 param  **_VectorOut**		Vector of std::byte, empty or not, who will be filled with compressed data  
@@ -128,21 +124,21 @@ return     **_ProgressReporting** struct with progress information.
 
 ***
 **Enum Class and structure**  
-> * <ins>**Generation error codelist**</ins>  
-enum class **GenerateError** : `uint8_t`  
-{ G_Success, G_CantOpenNPARFile, G_CantOpenArchiveFile, G_CantInitWirehair, G_UnknownError }  
+* <ins>**GenerateError**</ins>  
+_Generation error codelist_  
+`uint8_t`_ { G_Success, G_CantOpenNPARFile, G_CantOpenArchiveFile, G_CantInitWirehair, G_UnknownError }  
 
-> * <ins>**Control and repair error codelist**</ins>  
-enum class **CandRError** : `uint8_t`  
-{ C_CantOpenNPARFile, C_CantOpenArchiveFile, C_ArchiveIsNotSameSize, C_NeedNoRepair, C_CantCreateRepairFile, C_UnknownError, C_RepairSuccess, C_RepairFailedNotEnoughBlockToRepair }  
+> * <ins>**CandRError**</ins>  
+_Control and repair error codelist_  
+`uint8_t` { C_CantOpenNPARFile, C_CantOpenArchiveFile, C_ArchiveIsNotSameSize, C_NeedNoRepair, C_CantCreateRepairFile, C_UnknownError, C_RepairSuccess, C_RepairFailedNotEnoughBlockToRepair }  
 
-> * <ins>**Progression status**</ins>  
-enum class **Progression** : `uint8_t`  
-{ P_None, P_CreateTable, P_AnalysingFile, P_Repairing, P_Error, P_Success }  
+> * <ins>**Progression**</ins>  
+_Progression status_  
+`uint8_t` { P_None, P_CreateTable, P_AnalysingFile, P_Repairing, P_Error, P_Success }  
   
-> * <ins>**Structure of the parity block**</ins>  
-struct **TableNPARblock**  
-	std::vector<uint64_t>PacketHash Vector `with the hash of each packet`  
+> * <ins>**TableNPARblock**</ins>  
+_Structure of the parity block_  
+`struct` std::vector<uint64_t>PacketHash Vector `with the hash of each packet`  
 	uint64_t BaseOffset `Offset in parity table`  
 	uint64_t BLOCKid `Id for this block`  
 	uint64_t nbBlockBase `How many base block are present`  
