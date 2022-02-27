@@ -2,7 +2,7 @@ External library used
 
 ***
 
-> Wirehair  
+> Wirehair
 Ligne 1
 Ligne 2
 
