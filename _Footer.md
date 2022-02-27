@@ -1,0 +1,1 @@
+Powered with NZArchive, an header only library. It still need ZStandard library by it's side and xxHash library.
