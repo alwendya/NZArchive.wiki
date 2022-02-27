@@ -1,3 +1,73 @@
+### **NZArchive** namespace  
+
+***
+**Enum Class, structure and important variable**  
+> * <ins>**magicByte**</ins>  
+Magic byte definition for NZarchive file header/footer (8 bytes of uint8_t)  
+uint8_t **magicByte[8]** = { `0x4e, 0x5a, 0x41, 0x1f, 0xd5, 0x8a, 0x71, 0xbe` }  
+ 
+> * <ins>**ADDFILE_ERROR**</ins>  
+Error status for file adding operation  
+enum class **ADDFILE_ERROR** : `int8_t`  
+{ ADDFILE_SUCCESS = 0, ADDFILE_FILEPOINTER_NULL = -1, ADDFILE_FILENOTEXIST = -2, ADDFILE_CANTOPENFILE = -4, ADDFILE_FATALERROR = -5 }  
+ 
+> * <ins>**OP_EXTRACT**</ins>  
+Error status for file extraction operation  
+enum class **OP_EXTRACT** :  `int8_t`  
+{ OP_EXTRACT_SUCCESS = 1, OP_EXTRACT_CANTCREATEOUTFILE = 0, OP_EXTRACT_CANTOPENARCHIVE = 2, OP_EXTRACT_CANTOPENPASSWORDERROR = 3, OP_EXTRACT_HASHERRORS = 4 }    
+ 
+> * <ins>**EncryptionMethod**</ins>  
+Enumeration of encryption method  
+enum class **EncryptionMethod** :  `int8_t`  
+{ encNone = 1, encChaCha20 = 2, encAES256 = 4 }  
+ 
+> * <ins>**ZSTD_stream_error**</ins>  
+Error status for ZSTD_stream compression / decompression  
+enum class **ZSTD_stream_error** :  `int8_t`  
+{ ZS_NoError, ZS_CCTXError, ZS_SourceEmpty, ZS_ErrorConsumingInput, ZS_DCTXError }  
+ 
+> * <ins>**_ProgressReporting**</ins>  
+Structure representing operation progression  
+double Progress `Operation progress`  
+uint64_t Current `Current position`  
+uint64_t Total `Total position`  
+std::wstring CurrentFile `Current file treated`  
+ 
+**Function**  
+> * <ins>**XXXXXX**</ins>  
+  
+> * <ins>**XXXXXX**</ins>  
+  
+> * <ins>**XXXXXX**</ins>  
+  
+> * <ins>**XXXXXX**</ins>  
+  
+> * <ins>**XXXXXX**</ins>  
+  
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
+> * <ins>**XXXX**</ins>  
+
 ### **WireHair** namespace  
 
 ***
@@ -65,28 +135,3 @@ return **CandRError** with the control/reparation status
 uint64_t **WIREHAIR_RetrievePercentFromFile**(`std::wstring _File`)  
 param **_File** NPAR file to retrieve percentage of Error correction block  
 return **UINT64_T** with the percentage (Retrieve 0 if file doesn't exist or is unreadable)  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
-> * <ins>**XXXX**</ins>  
-
