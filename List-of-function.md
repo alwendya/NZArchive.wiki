@@ -325,7 +325,7 @@ _Return the progression of the Control/repairing operation._
   * param	**ProgType** `(OUT) Retrieve the operation step`  
   * return	**DOUBLE** with the progresion value  
 
-* <ins>****</ins>  
+* <ins>**ControlAndRepair**</ins>  
 `CandRError ControlAndRepair()`  
 _Control and repair if needed the file set with SetFile._  
   * return **CandRError** with the control/reparation status  
