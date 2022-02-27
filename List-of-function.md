@@ -34,28 +34,84 @@ uint64_t Total `Total position`
 std::wstring CurrentFile `Current file treated`  
  
 **Function**  
-> * <ins>**XXXXXX**</ins>  
+> * <ins>**Compress and encrypt using Chacha20 encryption a vector of std::byte into a second vector of std::byte with a given level of compression. Retrieve additional information such as hash of input and output vector of std::byte If _VectorOut is null sized after compression, it means operation failed.**</ins>  
+void **CompAndCrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, int _LevelCompression, EncryptionMethod mCryptMethod`)  
+param  **_VectorIn**		Vector of std::byte to be compressed  
+param  **_VectorOut**		Vector of std::byte, empty or not, who will be filled with compressed data  
+param  **_HashIn**		Computed XXHASH64 of uncompressed vector  
+param  **_HashOut**		Computed XXHASH64 of compressed vector  
+param  **_LevelCompression**	From 0 (FAST) to 22 (MAX)  
+param  **mCryptInChacha**	_True_: Encrypt with ChaCha20, _False_: Encrypt with AES256  
+return **None**  
   
-> * <ins>**XXXXXX**</ins>  
+> * <ins>**Decrypt and Uncompress using Chacha20 encryption a vector of std::byte into a second vector of std::byte. Retrieve additional information such as hash of input and output vector of std::byte**</ins>  
+bool **DecompAnDecrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, EncryptionMethod mDecryptMethod`)  
+param  **_VectorIn**		Vector of std::byte with compressed and encrypted data  
+param  **_VectorOut**		Vector of std::byte, MUST BE SIZED TO UNCOMPRESSED DATA LENGTH, who will be filled with uncompressed data  
+param  **_HashIn**			Computed XXHASH64 of uncompressed vector  
+param  **_HashOut**		Computed XXHASH64 of compressed vector  
+return **Boolean**, _True_ if decompression is successful, _False_ if something went wrong  
   
-> * <ins>**XXXXXX**</ins>  
+> * <ins>**Compress a vector with ZSTD in stream mode (Meaning multithreading mode enabled).**</ins>  
+ZSTD_stream_error **ZSTD_stream_compress**(`std::vector<std::byte>& _VecIN, std::vector<std::byte>& _VecOUT, size_t CompressionLevel = 5, size_t NumThread = 0`)  
+param  **_VecIn**		Vector of std::byte with original data
+param  **_VecOut**		Vector of std::byte with compressed data (vector will be cleared at the beginning of the process)
+param  **CompressionLevel**	Compression level (From 1 to 22)
+param  **NumThread**		Number of thread to be used for compression
+return **ZSTD_stream_error**	, with detailed operation status
   
-> * <ins>**XXXXXX**</ins>  
+> * <ins>**Uncompress a vector with ZSTD in stream mode.**</ins>  
+ZSTD_stream_error **ZSTD_stream_uncompress**(`std::vector<std::byte>& _VecIN, std::vector<std::byte>& _VecOUT`)  
+param  **_VecIn**		Vector of std::byte with compressed data  
+param  **_VecOut**		Vector of std::byte with uncompressed data (vector will be cleared at the beginning of the process)  
+return **ZSTD_stream_error**	, with detailed operation status  
   
-> * <ins>**XXXXXX**</ins>  
+> * <ins>**Estimate the memory usage of a ZSTD context with a given compression level and thread numbers.**</ins>  
+size_t **ZSTD_EstimateMemoryUsage**(`size_t BufferSize, size_t CompressionLevel, size_t ThreadNumber`)  
+param  **BufferSize**		Size of data to be compressed   
+param  **CompressionLevel**	Compression level (From 1 to 22)  
+param  **ThreadNumber**		Number of thread used for compression  
+return **size_t**		, with estimated memory usage in bytes  
   
-> * <ins>**XXXX**</ins>  
+> * <ins>**Write archive header to FILE*. Also Set progression to 0 and restart the header recording of file**</ins>  
+bool **archiveNZ_write_header**(`FILE* _ArchiveFILE, uint16_t _Major = NZArchiveMajor, uint16_t _Minus = NZArchiveMinus, uint16_t _Revision = NZArchiveRevision`)  
+param  **_ArchiveFILE**			Pointer to a FILE* representing output archive  
+param  **Major, _Minus, _Revision**	: Set Version with these arguments  
+return **True**	 			if write success, False if failed  
 
-> * <ins>**XXXX**</ins>  
+> * <ins>**Write a file from wstring path to given FILE* archive at the given filepath emplacement in the archive with a given compression level in multithread mode. Buffer can be adapted.**</ins>  
+ADDFILE_ERROR **archiveNZ_write_add_file**(`FILE* _ArchiveFILE, std::wstring _FileToAdd, std::wstring _FilePathInArchive, int _CompressionLevel = 3, EncryptionMethod mEncryptMethod = EncryptionMethod::encChaCha20, uint64_t _BUFFER = 32 * 1024 * 1024`)  
+param  **_ArchiveFILE**		Pointer to a FILE* representing output archive  
+param  **_FileToAdd**		Path as wstring to the source file  
+param  **_FilePathInArchive**	Path as wstring to the file emplacement in the archive  
+param  **_CompressionLevel**	From 0 (FAST) to 22 (MAX)  
+param  **_BUFFER**		Defaut 8mb, can be modified  
+return **Return** 		ADDFILE_XXXX constant representing operation state:  
+ADDFILE_FILEPOINTER_NULL (Invalide FILE*), ADDFILE_FILENOTEXIST (Source file don't exist), ADDFILE_CANTOPENFILE (Source file can't be read), ADDFILE_FATALERROR (Unknown error), ADDFILE_SUCCESS (Operation success)  
 
-> * <ins>**XXXX**</ins>  
+> * <ins>**Create file footer identified by the MagicByte sequence. Help to know if file is complete when opening it for decompression operation**</ins>  
+bool **archiveNZ_write_footer**(`FILE* _ArchiveFILE`)  
+param	**_ArchiveFILE**	Pointer to a FILE* representing output archive  
+return	**bool**		_True_ if write success, _False_ if failed  
 
-> * <ins>**XXXX**</ins>  
 
-> * <ins>**XXXX**</ins>  
+> * <ins>**Write a wstring with Unicode support to the FILE* archive**</ins>  
+_Writing is sequenced as follow : uint64_t (Uncompressed wstring size), uint64_t (Compressed wstring size), std::vector<std::byte> raw data_  
+bool **archiveNZ_write_wstring**(`std::wstring _wstring`)  
+param  **_ArchiveFILE**	Pointer to a FILE* representing output archive  
+param  **_wstring**	wstring to be written  
+return **Bool**		, _True_ if write success, _False_ if failed  
 
-> * <ins>**XXXX**</ins>  
-
+> * <ins>**Set the max value to be used for progression reporting.**</ins>  
+_It's hard to get progression if I don't know the goal, right ? Setting the the total size of operation is mandatory._  
+void **archiveNZ_write_set_max_value_for_progress**(`uint64_t _MaxValue`)  
+param  **_MaxValue**	Total size of operation  
+Return **None**  
+  
+> * <ins>**Retrieve a _ProgressReporting struct filled with percentage of progression, current position of operation, Total position (Total size of operation)**</ins>  
+_ProgressReporting **archiveNZ_write_get_progress_reporting**()  
+return     **_ProgressReporting** struct with progress information.  
+  
 > * <ins>**XXXX**</ins>  
 
 > * <ins>**XXXX**</ins>  
