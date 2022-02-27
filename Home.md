@@ -1,0 +1,3 @@
+Welcome to the NZArchive wiki!
+Here you will find useful information, exemples, etc...
+
