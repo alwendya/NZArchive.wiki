@@ -62,8 +62,16 @@ _Structure containing information of a file entry._
   * vector<FileChunk> **FileChunks** Vector of compressed chunks from the file  
   
 * <ins>**ArchiveEntry**</ins>  
-_Structure containing information of a file entry._  
-  * wstring **FullPath** Path of the file  
+_Structure containing archive information._  
+  * wstring **NZArchiveVersion**			Retrieve the version in a wstring of NZArchive used for this archive
+  * uint64_t **FullArchiveIncludingHeader**	Full size of the archive (including the header)
+  * uint64_t **ArchiveHeaderSize**		Size of the header
+  * uint64_t **ArchiveSizeCompressed**		Size of the archive compressed
+  * uint64_t **ArchiveSizeUncompressed**		Size of the archive uncompressed
+  * bool **passwordError**			Is password incorrect ?
+  * vector<FileEntryRead> **FileList**				Vector of FileEntry
+  * bool **isNZArchiveFile**			Is the file an NZArchive file ?
+  * EncryptionMethod **EncryptionMethod**		Method of encryption
   
  
 **Function**  
@@ -181,10 +189,19 @@ _Write a vector to given FILE* archive at the given filepath emplacement in the 
   * Return **ADDFILE_XXXX** constant representing operation state:  
     ADDFILE_FILEPOINTER_NULL (Invalide FILE*), ADDFILE_FATALERROR (Unknown error), ADDFILE_SUCCESS (Operation success)  
   
-* <ins>**XXXX**</ins>  
-
-* <ins>**XXXX**</ins>  
-
+* <ins>**archiveNZ_read_extract_file_list**</ins> 
+`const ArchiveEntry archiveNZ_read_extract_file_list(FILE* _ArchiveFILE)` 
+_Return ArchiveEntry structure containing archive information and file list inside._  
+  * param  **_ArchiveFILE**	Pointer to a FILE* representing input archive
+  * return **ArchiveEntry** structure
+  
+* <ins>**archiveNZ_read_extract_all_files_to**</ins>  
+`const OP_EXTRACT archiveNZ_read_extract_all_files_to(FILE* _ArchiveFILE, std::wstring _PathToExtract)`  
+_Extract all file from FILE* archive to a specified path, if path don't exist, it will be created._  
+  * param  **_ArchiveFILE**	Pointer to a FILE* representing input archive  
+  * param  **_PathToExtract**	Path destination  
+  * return  **OP_EXTRACT** with given status  
+  
 * <ins>**XXXX**</ins>  
 
 * <ins>**XXXX**</ins>  
