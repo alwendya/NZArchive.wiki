@@ -1,7 +1,9 @@
 [Home](https://github.com/alwendya/NZArchive/wiki)
 
-Exemples
+[[Let's start|https://github.com/alwendya/NZArchive/wiki/Let's-start-with-NZArchive]]
 
-[[my internal link|123]]
+[Exemples](https://github.com/alwendya/NZArchive/wiki/Exemples)
 
-[External library]()
+[List of function](https://github.com/alwendya/NZArchive/wiki/List-of-function)
+
+[External library used](https://github.com/alwendya/NZArchive/wiki/External-library)
