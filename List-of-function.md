@@ -34,8 +34,8 @@ uint64_t Total `Total position`
 std::wstring CurrentFile `Current file treated`  
  
 **Function**  
-> * <ins>**Compress and encrypt using Chacha20 encryption a vector of std::byte into a second vector of std::byte with a given level of compression. Retrieve additional information such as hash of input and output vector of std::byte If _VectorOut is null sized after compression, it means operation failed.**</ins>  
-void **CompAndCrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, int _LevelCompression, EncryptionMethod mCryptMethod`)  
+> * <ins>void **CompAndCrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, int _LevelCompression, EncryptionMethod mCryptMethod`)</ins>  
+**Compress and encrypt using Chacha20 encryption a vector of std::byte into a second vector of std::byte with a given level of compression. Retrieve additional information such as hash of input and output vector of std::byte If _VectorOut is null sized after compression, it means operation failed.**   
 param  **_VectorIn**		Vector of std::byte to be compressed  
 param  **_VectorOut**		Vector of std::byte, empty or not, who will be filled with compressed data  
 param  **_HashIn**		Computed XXHASH64 of uncompressed vector  
