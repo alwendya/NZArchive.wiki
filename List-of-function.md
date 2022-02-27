@@ -2,43 +2,57 @@
 
 ***
 **Enum Class, structure and important variable**  
-* <ins>**magicByte**</ins>  
+* <ins>**magicByte**v`int8_t`</ins>  
 _Magic byte definition for NZarchive file header/footer (8 bytes of uint8_t)_  
-uint8_t **magicByte[8]** = { `0x4e, 0x5a, 0x41, 0x1f, 0xd5, 0x8a, 0x71, 0xbe` }  
+**magicByte[8]** = { `0x4e, 0x5a, 0x41, 0x1f, 0xd5, 0x8a, 0x71, 0xbe` }  
  
-* <ins>**ADDFILE_ERROR**</ins>  
+* <ins>**ADDFILE_ERROR** `int8_t`</ins>  
 _Error status for file adding operation_  
-`int8_t` { ADDFILE_SUCCESS = 0, ADDFILE_FILEPOINTER_NULL = -1, ADDFILE_FILENOTEXIST = -2, ADDFILE_CANTOPENFILE = -4, ADDFILE_FATALERROR = -5 }  
+  * ADDFILE_SUCCESS = 0  
+  * ADDFILE_FILEPOINTER_NULL = -1  
+  * ADDFILE_FILENOTEXIST = -2  
+  * ADDFILE_CANTOPENFILE = -4  
+  * ADDFILE_FATALERROR = -5  
  
-* <ins>**OP_EXTRACT**</ins>  
+* <ins>**OP_EXTRACT** `int8_t`</ins>  
 _Error status for file extraction operation_  
-`int8_t` { OP_EXTRACT_SUCCESS = 1, OP_EXTRACT_CANTCREATEOUTFILE = 0, OP_EXTRACT_CANTOPENARCHIVE = 2, OP_EXTRACT_CANTOPENPASSWORDERROR = 3, OP_EXTRACT_HASHERRORS = 4 }    
+  * OP_EXTRACT_SUCCESS = 1  
+  * OP_EXTRACT_CANTCREATEOUTFILE = 0  
+  * OP_EXTRACT_CANTOPENARCHIVE = 2  
+  * OP_EXTRACT_CANTOPENPASSWORDERROR = 3  
+  * OP_EXTRACT_HASHERRORS = 4  
  
-* <ins>**EncryptionMethod**</ins>  
+* <ins>**EncryptionMethod** `int8_t`</ins>  
 _Enumeration of encryption method_  
-`int8_t` { encNone = 1, encChaCha20 = 2, encAES256 = 4 }  
+  * encNone = 1  
+  * encChaCha20 = 2  
+  * encAES256 = 4  
  
-* <ins>**ZSTD_stream_error**</ins>  
+* <ins>**ZSTD_stream_error** `int8_t`</ins>  
 _Error status for ZSTD_stream compression / decompression_  
-`int8_t` { ZS_NoError, ZS_CCTXError, ZS_SourceEmpty, ZS_ErrorConsumingInput, ZS_DCTXError }  
+  * ZS_NoError  
+  * ZS_CCTXError  
+  * ZS_SourceEmpty  
+  * ZS_ErrorConsumingInput  
+  * ZS_DCTXError  
  
 * <ins>**_ProgressReporting**</ins>  
 _Structure representing operation progression_  
-double Progress `Operation progress`  
-uint64_t Current `Current position`  
-uint64_t Total `Total position`  
-std::wstring CurrentFile `Current file treated`  
+  * double Progress `Operation progress`  
+  * uint64_t Current `Current position`  
+  * uint64_t Total `Total position`  
+  * std::wstring CurrentFile `Current file treated`  
  
 **Function**  
-* <ins>void **CompAndCrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, int > > _LevelCompression, EncryptionMethod mCryptMethod`)</ins>  
-**Compress and encrypt using Chacha20 encryption a vector of std::byte into a second vector of std::byte with a given level of compression. Retrieve additional information such as hash of input and output vector of std::byte If _VectorOut is null sized after compression, it means operation failed.**   
-param  **_VectorIn**		Vector of std::byte to be compressed  
-param  **_VectorOut**		Vector of std::byte, empty or not, who will be filled with compressed data  
-param  **_HashIn**		Computed XXHASH64 of uncompressed vector  
-param  **_HashOut**		Computed XXHASH64 of compressed vector  
-param  **_LevelCompression**	From 0 (FAST) to 22 (MAX)  
-param  **mCryptInChacha**	_True_: Encrypt with ChaCha20, _False_: Encrypt with AES256  
-return **None**  
+* <ins>void **CompAndCrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, int _LevelCompression, EncryptionMethod mCryptMethod`)</ins>  
+_Compress and encrypt using Chacha20 encryption a vector of std::byte into a second vector of std::byte with a given level of compression. Retrieve additional information such as hash of input and output vector of std::byte If _VectorOut is null sized after compression, it means operation failed._   
+  * param  **_VectorIn**		Vector of std::byte to be compressed  
+  * param  **_VectorOut**		Vector of std::byte, empty or not, who will be filled with compressed data  
+  * param  **_HashIn**		Computed XXHASH64 of uncompressed vector  
+  * param  **_HashOut**		Computed XXHASH64 of compressed vector  
+  * param  **_LevelCompression**	From 0 (FAST) to 22 (MAX)  
+  * param  **mCryptInChacha**	_True_: Encrypt with ChaCha20, _False_: Encrypt with AES256  
+  * return **None**  
   
 > * <ins>**Decrypt and Uncompress using Chacha20 encryption a vector of std::byte into a second vector of std::byte. Retrieve additional information such as hash of input and output vector of std::byte**</ins>  
 bool **DecompAnDecrypt**(`std::vector<std::byte>& _VectorIn, std::vector<std::byte>& _VectorOut, XXH64_hash_t& _HashIn, XXH64_hash_t& _HashOut, EncryptionMethod mDecryptMethod`)  
@@ -128,17 +142,17 @@ return     **_ProgressReporting** struct with progress information.
 _Generation error codelist_  
 `uint8_t`_ { G_Success, G_CantOpenNPARFile, G_CantOpenArchiveFile, G_CantInitWirehair, G_UnknownError }  
 
-> * <ins>**CandRError**</ins>  
+* <ins>**CandRError**</ins>  
 _Control and repair error codelist_  
 `uint8_t` { C_CantOpenNPARFile, C_CantOpenArchiveFile, C_ArchiveIsNotSameSize, C_NeedNoRepair, C_CantCreateRepairFile, C_UnknownError, C_RepairSuccess, C_RepairFailedNotEnoughBlockToRepair }  
 
-> * <ins>**Progression**</ins>  
+* <ins>**Progression**</ins>  
 _Progression status_  
 `uint8_t` { P_None, P_CreateTable, P_AnalysingFile, P_Repairing, P_Error, P_Success }  
   
-> * <ins>**TableNPARblock**</ins>  
+* <ins>**TableNPARblock**</ins>  
 _Structure of the parity block_  
-`struct` std::vector<uint64_t>PacketHash Vector `with the hash of each packet`  
+	std::vector<uint64_t>PacketHash Vector `with the hash of each packet`  
 	uint64_t BaseOffset `Offset in parity table`  
 	uint64_t BLOCKid `Id for this block`  
 	uint64_t nbBlockBase `How many base block are present`  
@@ -149,25 +163,25 @@ _Structure of the parity block_
 	bool BlockCorrupted `Is the block corrupted`  
 	bool needRepairing `Block need repairing (used in reparation progress independently of BlockCorrupted)`  
   
-> * <ins>**Structure of the parity table**</ins>  
-struct **TableNPAR**
-std::vector<TableNPARblock> `Vector parity block`  
-uint64_t PercentRedundancy `Percentage of redundancy`  
-uint64_t kMessageBytes `Maximum size for a block`  
-uint64_t kPacketSize `Size of the packet`  
-uint64_t FILESize `Size of the complete file`  
+* <ins>**TableNPAR**</ins>  
+_Structure of the parity table_  
+	std::vector<TableNPARblock> `Vector parity block`  
+	uint64_t PercentRedundancy `Percentage of redundancy`  
+	uint64_t kMessageBytes `Maximum size for a block`  
+	uint64_t kPacketSize `Size of the packet`  
+	uint64_t FILESize `Size of the complete file`  
    
 **Function**  
-> * <ins>**Set path of NPAR file and archive file**</ins>  
-void **SetPATH**(`std::wstring FileToProceed`, `std::wstring FileNPAR`)  
-param	**FileToProceed** Full path of the file to proceed  
-param	**FileNPAR** Length of the random wstring sequence  
-return **None**  
+* <ins>void **SetPATH**(`std::wstring FileToProceed`, `std::wstring FileNPAR`)</ins>  
+_Set path of NPAR file and archive file_  
+  * param	**FileToProceed** Full path of the file to proceed  
+  * param	**FileNPAR** Length of the random wstring sequence  
+  * return **None**  
 
-> * <ins>**Generate a given percentage of recovery block for the source file**</ins>  
-GenerateError **GenerateNPARfile**(`int PercentRedundancy`)  
-param	**PercentRedundancy**	Percentage of recovery block to generate basing of the source file  
-return	**GenerateError** with the generation status  
+* <ins>GenerateError **GenerateNPARfile**(`int PercentRedundancy`)</ins>  
+_Generate a given percentage of recovery block for the source file_
+  * param	**PercentRedundancy**	Percentage of recovery block to generate basing of the source file  
+  * return	**GenerateError** with the generation status  
 
 > * <ins>**Return the progression of the generation operation**</ins>  
 double **GenerateProgress**(`Progression& _CreateType`)  
