@@ -4,9 +4,9 @@
  * <ins>**WIREHAIR_RetrievePercentFromFile**</ins>  
 `uint64_t WIREHAIR_RetrievePercentFromFile(std::wstring _File)`  
 _Retrieve the percentage of Error correction block within a NPAR file._  
-  * param **_File** `NPAR file to retrieve percentage of Error correction block`  
-  * return **UINT64_T** with the percentage (Retrieve 0 if file doesn't exist or is unreadable)  
- 
+   * param **_File** `NPAR file to retrieve percentage of Error correction block`  
+   * return **UINT64_T** with the percentage (Retrieve 0 if file doesn't exist or is unreadable)  
+  
 * <ins>**ZSTD_EstimateMemoryUsage**</ins>  
 `size_t ZSTD_EstimateMemoryUsage(size_t BufferSize, size_t CompressionLevel, size_t ThreadNumber)`  
 _Estimate the memory usage of a ZSTD context with a given compression level and thread numbers._  
