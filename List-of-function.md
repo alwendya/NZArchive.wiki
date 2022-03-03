@@ -1,4 +1,29 @@
-### **NZArchive** namespace  
+## **NZArchive** namespace  
+
+***
+ * <ins>**WIREHAIR_RetrievePercentFromFile**</ins>  
+`uint64_t WIREHAIR_RetrievePercentFromFile(std::wstring _File)`  
+_Retrieve the percentage of Error correction block within a NPAR file._  
+  * param **_File** `NPAR file to retrieve percentage of Error correction block`  
+  * return **UINT64_T** with the percentage (Retrieve 0 if file doesn't exist or is unreadable)  
+ 
+* <ins>**ZSTD_EstimateMemoryUsage**</ins>  
+`size_t ZSTD_EstimateMemoryUsage(size_t BufferSize, size_t CompressionLevel, size_t ThreadNumber)`  
+_Estimate the memory usage of a ZSTD context with a given compression level and thread numbers._  
+  * param  **BufferSize**		`Size of data to be compressed`  
+  * param  **CompressionLevel**	`Compression level (From 1 to 22)`  
+  * param  **ThreadNumber**		`Number of thread used for compression`  
+  * return **size_t**		, with estimated memory usage in bytes  
+  
+* <ins>**UTIL_truncate_file_by**</ins>  
+`size_t UTIL_truncate_file_by(FILE* _ArchiveFILE, UINT64 _byteToRemove)`  
+_Truncate archive FILE* from a number of byte._  
+  * param  **_ArchiveFILE**		`Pointer to FILE (Archive file)`  
+  * param  **_byteToRemove**	`Number of byte to remove from end (Truncate)`  
+  * return **bool**		, True if truncate success, False if failed 
+  
+
+### **Archive** Class  
 
 ***
 **Enum Class, structure and important variable**  
@@ -110,14 +135,6 @@ _Uncompress a vector with ZSTD in stream mode._
   * param  **_VecIn**		`Vector of std::byte with compressed data`  
   * param  **_VecOut**		`Vector of std::byte with uncompressed data (vector will be cleared at the beginning of the process)`  
   * return **ZSTD_stream_error**	, with detailed operation status  
-  
-* <ins>**ZSTD_EstimateMemoryUsage**</ins>  
-`size_t ZSTD_EstimateMemoryUsage(size_t BufferSize, size_t CompressionLevel, size_t ThreadNumber)`  
-_Estimate the memory usage of a ZSTD context with a given compression level and thread numbers._  
-  * param  **BufferSize**		`Size of data to be compressed`  
-  * param  **CompressionLevel**	`Compression level (From 1 to 22)`  
-  * param  **ThreadNumber**		`Number of thread used for compression`  
-  * return **size_t**		, with estimated memory usage in bytes  
   
 * <ins>**archiveNZ_write_header**</ins>  
 `bool archiveNZ_write_header(FILE* _ArchiveFILE, uint16_t _Major = NZArchiveMajor, uint16_t _Minus = NZArchiveMinus, uint16_t _Revision = NZArchiveRevision)`  
@@ -246,7 +263,7 @@ _Reset reading progression (ideal for static call to NZArchive)_
 _Reset writing progression (ideal for static call to NZArchive)_  
   * Return **Nothing**    
   
-### **WireHair** namespace  
+### **WireHair** Class
 
 ***
 **Enum Class and structure**  
@@ -300,8 +317,8 @@ _Structure of the parity table_
   * uint64_t FILESize `Size of the complete file`  
    
 **Function**  
-* <ins>**SetPATH**)</ins>  
-`void SetPATHstd::wstring FileToProceed, std::wstring FileNPAR)`  
+* <ins>**SetPATH**</ins>  
+`void SetPATH(std::wstring FileToProceed, std::wstring FileNPAR)`  
 _Set path of NPAR file and archive file._  
   * param	**FileToProceed** `Full path of the file to proceed`  
   * param	**FileNPAR** `Length of the random wstring sequence`  
@@ -329,9 +346,3 @@ _Return the progression of the Control/repairing operation._
 `CandRError ControlAndRepair()`  
 _Control and repair if needed the file set with SetFile._  
   * return **CandRError** with the control/reparation status  
-
- * <ins>**WIREHAIR_RetrievePercentFromFile**</ins>  
-`uint64_t WIREHAIR_RetrievePercentFromFile(std::wstring _File)`  
-_Retrieve the percentage of Error correction block within a NPAR file._  
-  * param **_File** `NPAR file to retrieve percentage of Error correction block`  
-  * return **UINT64_T** with the percentage (Retrieve 0 if file doesn't exist or is unreadable)  
