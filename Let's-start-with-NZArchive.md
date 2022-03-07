@@ -1,5 +1,5 @@
 ## How to use NZArchive  
-First things first, you have to build **ZStandard **as a library to enable multithread support.  
+First things first, you have to build **ZStandard ** as a library to enable multithread support.  
 _(If you include directly Zstandard inside the project, compression is single core only...)_  
   
 The easiest things to do is to use Microsoft **VCPKG** to build a .lib library or dll file (_MT or MD_).  
@@ -16,5 +16,5 @@ You can the build NZArchive GUI.
   * Function in **NZArchive** Class  _(Function to create/read NZArchive file)_
     *  Archive are created with ZStandard streaming compression, enabling fast compression of large files...  
   
-You can go the the List of function page to see all function inside NZArchive HPP or to the exemple page to see NZArchive in action.  
+You can go the the ['List of function'](https://github.com/alwendya/NZArchive/wiki/List-of-function) page to see all function inside NZArchive HPP or to the ['Exemples'](https://github.com/alwendya/NZArchive/wiki/Exemples) page to see NZArchive in action.  
 
