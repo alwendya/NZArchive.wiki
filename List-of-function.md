@@ -4,11 +4,11 @@
   
  * <ins>**NPARInformation**</ins>  
 _Structure with NPAR file information._  
-  * uint64_t **PercentRedundancy**	`Percentage of error correction block`  
-  * uint64_t **kMessageBytes** `Block size`  
-  * uint64_t **kPacketSize**	`Packet size`  
-  * uint64_t **FILESize** `Archive size`  
-  * uint64_t **TABLEFILESize**	`NPAR file size`  
+   * uint64_t **PercentRedundancy**	`Percentage of error correction block`  
+   * uint64_t **kMessageBytes** `Block size`  
+   * uint64_t **kPacketSize**	`Packet size`  
+   * uint64_t **FILESize** `Archive size`  
+   * uint64_t **TABLEFILESize**	`NPAR file size`  
   
  * <ins>**WIREHAIR_RetrieveNPARInformation**</ins>  
 `NPARInformation WIREHAIR_RetrieveNPARInformation(std::wstring _File)`  
