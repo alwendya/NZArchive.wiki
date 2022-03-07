@@ -1,11 +1,20 @@
 ## **NZArchive** namespace  
 
 ***
- * <ins>**WIREHAIR_RetrievePercentFromFile**</ins>  
-`uint64_t WIREHAIR_RetrievePercentFromFile(std::wstring _File)`  
+  
+ * <ins>**NPARInformation**</ins>  
+_Structure with NPAR file information._  
+  * uint64_t **PercentRedundancy**	`Percentage of error correction block`  
+  * uint64_t **kMessageBytes** `Block size`  
+  * uint64_t **kPacketSize**	`Packet size`  
+  * uint64_t **FILESize** `Archive size`  
+  * uint64_t **TABLEFILESize**	`NPAR file size`  
+  
+ * <ins>**WIREHAIR_RetrieveNPARInformation**</ins>  
+`NPARInformation WIREHAIR_RetrieveNPARInformation(std::wstring _File)`  
 _Retrieve the percentage of Error correction block within a NPAR file._  
    * param **_File** `NPAR file to retrieve percentage of Error correction block`  
-   * return **UINT64_T** with the percentage (Retrieve 0 if file doesn't exist or is unreadable)  
+   * return **NPARInformation** with parity file information (if PercentRedundancy is 0, file doesn't exist or is unreadable)  
   
 * <ins>**ZSTD_EstimateMemoryUsage**</ins>  
 `size_t ZSTD_EstimateMemoryUsage(size_t BufferSize, size_t CompressionLevel, size_t ThreadNumber)`  
